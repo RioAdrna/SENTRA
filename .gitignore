@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Logs and local runtime files
+*.log
+sentra-live*.log
+sentra-server*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.agents/
+.codex/
+
+# Temporary outputs
+runs/
+outputs/
+output/
+
+# Large training/dataset folders not required for the Sentra demo
+data/
+source_files/
+
+# Keep demo runtime assets tracked:
+# - assets/cctv_apd.mp4
+# - models/best.pt

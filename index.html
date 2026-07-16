@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sentra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-orbit"></span>
+          <strong>SENTRA</strong>
+        </div>
+        <div class="topbar-actions">
+          <div class="live-pill">
+            <span></span>
+            <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+            LIVE
+          </div>
+          <button class="round-button" id="themeToggle" type="button" aria-label="Gunakan tema terang">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <section class="content-grid">
+        <div class="left-stack">
+          <section class="panel feed-panel" aria-label="Siaran CCTV langsung">
+            <div class="panel-title">
+              <span class="title-icon"><i class="fa-solid fa-video" aria-hidden="true"></i></span>
+              <h1>DEMO CCTV LIVE</h1>
+            </div>
+
+            <div class="video-frame">
+              <img id="liveStream" src="/api/live.mjpeg" alt="Siaran CCTV deteksi APD langsung">
+              <div class="timestamp" id="feedTimestamp">00:00:00</div>
+              <button class="fullscreen-chip" id="togglePlayback" type="button">
+                <i class="fa-solid fa-stop" aria-hidden="true"></i>
+                <span>Hentikan</span>
+              </button>
+              <div class="camera-label">SENTRA APD / CAM-01</div>
+            </div>
+          </section>
+
+          <section class="metrics-grid" aria-label="Metrik APD">
+            <article class="metric-card">
+              <span class="metric-icon"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span>
+              <div><span>Orang</span><strong id="personCount">0</strong></div>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon"><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i></span>
+              <div><span>Helm</span><strong id="hardhatCount">0</strong></div>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon"><i class="fa-solid fa-vest" aria-hidden="true"></i></span>
+              <div><span>Rompi</span><strong id="vestCount">0</strong></div>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+              <div><span>Pelanggaran</span><strong id="violationCount">0</strong></div>
+            </article>
+          </section>
+        </div>
+
+        <aside class="right-stack">
+          <section class="panel status-panel" aria-label="Status APD">
+            <div class="panel-title">
+              <span class="title-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+              <h2>Status APD</h2>
+            </div>
+            <div class="status-ring" id="statusRing">
+              <i class="fa-solid fa-shield-halved" id="statusIcon" aria-hidden="true"></i>
+            </div>
+            <strong id="statusText">Langsung</strong>
+            <p id="statusDetail">Model YOLO memproses frame CCTV berjalan.</p>
+          </section>
+
+          <section class="panel schedule-panel" aria-label="Log deteksi APD">
+            <div class="panel-title">
+              <span class="title-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+              <h2>Deteksi Terbaru</h2>
+            </div>
+            <ol class="event-list" id="eventList"></ol>
+          </section>
+
+          <section class="panel class-panel" aria-label="Jumlah kelas APD">
+            <div class="class-row">
+              <span><i class="fa-solid fa-head-side-mask" aria-hidden="true"></i>Masker</span>
+              <strong id="maskCount">0</strong>
+            </div>
+            <div class="class-row">
+              <span><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i>Tanpa Helm</span>
+              <strong id="noHardhatCount">0</strong>
+            </div>
+            <div class="class-row">
+              <span><i class="fa-solid fa-vest" aria-hidden="true"></i>Tanpa Rompi</span>
+              <strong id="noVestCount">0</strong>
+            </div>
+            <div class="class-row">
+              <span><i class="fa-solid fa-head-side-mask" aria-hidden="true"></i>Tanpa Masker</span>
+              <strong id="noMaskCount">0</strong>
+            </div>
+            <div class="class-row">
+              <span><i class="fa-solid fa-crosshairs" aria-hidden="true"></i>Keyakinan</span>
+              <strong id="confidenceScore">0.00</strong>
+            </div>
+            <div class="class-row">
+              <span><i class="fa-solid fa-chart-simple" aria-hidden="true"></i>Kepatuhan</span>
+              <strong id="complianceRate">0%</strong>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
